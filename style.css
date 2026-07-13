@@ -1,0 +1,1710 @@
+body {
+    height: 100%;
+    margin: 0;
+    font: 16px sans-serif;
+    background: #0b1118;
+    color: #e9eef5;
+}
+
+#credits {
+    font: 13px sans-serif;
+    padding: 0 20px 16px;
+    color: #cbd5e1;
+}
+
+body > h1 {
+    margin: 0;
+    padding: 24px 20px 8px;
+    color: #f8fafc;
+    font-size: 30px;
+}
+
+.instructions {
+    color: #7dd3fc;
+    font-weight: 700;
+}
+
+.optional {
+    color: darkgreen;
+}
+
+/* Style tab links */
+.tablink {
+    background-color: #172230;
+    color: white;
+    float: left;
+    margin: 0.5px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 17px;
+    width: 33%;
+}
+
+.tablink:hover {
+    background-color: #263549;
+}
+
+/* Style the tab content (and add height:100% for full page content) */
+.tabcontent {
+    color: #111827;
+    display: none;
+    padding: 100px 20px;
+    height: 100%;
+    background: #f8fafc;
+}
+
+.dataTableClass {
+    width: 80%;
+    border-collapse: collapse;
+    border: 2px black solid;
+}
+
+.tableHeaderClass {
+    border: 2px solid black;
+    padding: 5px;
+    background-color: lightgray;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.tableBodyClass {
+    border: 1px solid black;
+    padding: 5px;
+}
+
+svg {
+    font: 10px sans-serif;
+}
+
+.container {
+    display: table-cell;
+    vertical-align: top;
+    height: 100%;
+    padding: 10px;
+    border: 0px solid black;
+}
+
+.dashboardGrid {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-gap: 10px;
+}
+
+.axis line,
+.axis path {
+    fill: none;
+    stroke: #000;
+    shape-rendering: crispEdges;
+}
+
+.axis text {
+    fill: black;
+}
+
+fieldset {
+    border-width: 0;
+}
+
+#legend {
+    border: 1px solid black;
+    padding: 10px;
+}
+
+/* the style for the close-button in the legend */
+.close {
+    display: inline-block;
+    padding: 1px 5px;
+    margin: 4px;
+    border: 1px solid black;
+    color: #000;
+    background: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+
+.close:hover {
+    background: #ddd;
+    cursor: pointer;
+}
+
+/* the style for the circle in the legend */
+.color-circle {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* the style for dots in the scatterplot */
+.dot {
+    cursor: pointer;
+}
+
+/* tooltip for the scatterplot */
+div.tooltip {
+    position: absolute;
+    text-align: left;
+    padding: .2rem;
+    margin: 1rem;
+    background: #313639;
+    color: #f9f9f9;
+    border: 0px;
+    border-radius: 8px;
+    pointer-events: none;
+    font-size: .7rem;
+}
+
+.dashboardToolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.dashboardToolbar label {
+    font-weight: bold;
+}
+
+.dashboardToolbar select {
+    min-width: 170px;
+    padding: 5px;
+}
+
+.dashboardSummary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+    max-width: 1220px;
+}
+
+.summaryMetric {
+    border: 1px solid #bbb;
+    padding: 10px;
+    background: #fafafa;
+}
+
+.summaryMetric b {
+    display: block;
+    font-size: 18px;
+    margin-top: 4px;
+}
+
+.dashboardGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(520px, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.dashboardPanel {
+    border: 1px solid #bbb;
+    padding: 12px;
+    background: #fff;
+}
+
+.dashboardPanel h2 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+}
+
+.dashboardPanel svg {
+    overflow: visible;
+}
+
+.familyLegend {
+    font-size: 11px;
+}
+
+.dashboardAxisLabel {
+    fill: black;
+    font-size: 11px;
+}
+
+.dashboardPoint {
+    cursor: pointer;
+}
+
+.dashboardBar {
+    cursor: pointer;
+}
+
+.selectedOutline {
+    stroke: #111;
+    stroke-width: 2.5px;
+}
+
+.compositionLabel {
+    font-size: 10px;
+}
+
+.compositionLabel {
+    fill: #ffffff;
+    font-weight: 900;
+    paint-order: stroke;
+    stroke: rgba(0, 0, 0, .35);
+    stroke-width: 2px;
+}
+
+.profileValue {
+    font-size: 12px;
+}
+
+/* SCRAP-ALCHEMIST dashboard */
+.dashboardTab {
+    background: #0b1118;
+    color: #e9eef5;
+    min-height: 100vh;
+    padding: 32px 24px;
+    font-family: "Aptos", "Segoe UI", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+}
+
+.dashboardBody {
+    overflow-x: hidden;
+}
+
+.standaloneDashboard {
+    display: block;
+}
+
+.dashboardTab svg {
+    font-family: inherit;
+}
+
+.saHero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 18px;
+    align-items: stretch;
+    max-width: 1760px;
+    margin: 0 auto 14px;
+    padding: 22px;
+    border: 1px solid #263549;
+    background: linear-gradient(135deg, #111b27 0%, #0c131d 100%);
+}
+
+.saEyebrow {
+    margin: 0 0 6px;
+    color: #56c2ff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.saHero h1 {
+    margin: 0;
+    max-width: 980px;
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: 0;
+}
+
+.saNames {
+    margin: 8px 0 0;
+    color: #a8b5c7;
+    font-weight: 700;
+}
+
+.saGoal {
+    margin: 14px 0 0;
+    max-width: 1060px;
+    color: #cbd5e1;
+    line-height: 1.55;
+    font-size: 17px;
+}
+
+.saStatus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    border: 1px solid #30435d;
+    background: #111a25;
+    color: #93c5fd;
+    font-weight: 700;
+    text-align: center;
+}
+
+.saDataLoad {
+    display: grid;
+    gap: 12px;
+}
+
+.saDataLoad p {
+    margin: 0;
+    color: #9fb0c4;
+    line-height: 1.4;
+    font-size: 13px;
+}
+
+.saDataLoad code {
+    color: #e0f2fe;
+}
+
+.dashboardUpload {
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid #30435d;
+    background: #0b1118;
+    color: #e9eef5;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.dashboardUpload input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.themeToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #30435d;
+    background: #0b1118;
+    color: #e9eef5;
+    font-weight: 800;
+}
+
+.themeToggle input {
+    width: 18px;
+    height: 18px;
+}
+
+.dashboardUpload.large {
+    margin: 16px 0;
+}
+
+.dataUploadLine {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 16px;
+    border: 1px solid #30435d;
+    background: #0b1118;
+    color: #e9eef5;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.dataUploadLine input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.filePickerButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 6px 12px;
+    border: 1px solid #3aa0ff;
+    background: #075f9f;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.filePickerButton:hover {
+    background: #0b74c7;
+}
+
+.filePickerName {
+    color: #cbd5e1;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.dataLoadIndicator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 0 0 16px;
+    padding: 14px 16px;
+    border: 1px solid #30435d;
+    background: #111a25;
+}
+
+.dataLoadIndicator b {
+    color: #e9eef5;
+    font-size: 16px;
+}
+
+.dataLoadIndicator span {
+    color: #9fb0c4;
+    text-align: right;
+}
+
+.dataLoadIndicator.loaded {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, .12);
+}
+
+.dataLoadIndicator.loaded b {
+    color: #86efac;
+}
+
+.dataNotes {
+    margin: 0;
+    padding-left: 20px;
+    color: #cbd5e1;
+    line-height: 1.65;
+}
+
+.dataNotes code {
+    color: #e0f2fe;
+}
+
+.saSectionNav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 1760px;
+    margin: 0 auto 14px;
+    border: 1px solid #263549;
+    background: #111827;
+}
+
+.saSectionButton {
+    border: 0;
+    border-right: 1px solid #263549;
+    padding: 14px 16px;
+    background: transparent;
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.saSectionButton:last-child {
+    border-right: 0;
+}
+
+.saSectionButton.active,
+.saSectionButton:hover {
+    background: #1f3b57;
+    color: #ffffff;
+}
+
+.saSection {
+    display: none;
+    max-width: 1760px;
+    margin: 0 auto;
+}
+
+.saSection.active {
+    display: block;
+}
+
+.saCards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.saCards.compact {
+    grid-template-columns: repeat(4, minmax(170px, 1fr));
+}
+
+.saCard {
+    min-height: 74px;
+    padding: 14px;
+    border: 1px solid #263549;
+    background: #121a24;
+}
+
+.saCard span {
+    display: block;
+    color: #9fb0c4;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.saCard b {
+    display: block;
+    margin-top: 5px;
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.saCard small {
+    color: #7f91a8;
+}
+
+.saOverviewGrid,
+.discoveryGrid,
+.relationshipGrid,
+.dataLoadingGrid {
+    display: grid;
+    gap: 14px;
+}
+
+.saOverviewGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dataLoadingGrid {
+    grid-template-columns: minmax(620px, 1.2fr) minmax(420px, .8fr);
+    margin-bottom: 14px;
+}
+
+.discoveryGrid {
+    grid-template-columns: minmax(680px, 1.45fr) minmax(420px, .9fr);
+}
+
+.relationshipGrid {
+    grid-template-columns: minmax(600px, 1fr) minmax(520px, .9fr);
+    align-items: stretch;
+}
+
+.saPanel {
+    min-width: 0;
+    border: 1px solid #263549;
+    background: #121a24;
+    padding: 14px;
+}
+
+.saPanel.wide,
+.saPanel.full {
+    grid-column: 1 / -1;
+}
+
+.saPanel header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.saPanel header span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #1f3b57;
+    color: #93c5fd;
+    font-weight: 900;
+}
+
+.saPanel h2 {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 18px;
+}
+
+.saPanel svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.chartSvg {
+    background: transparent;
+}
+
+#histogramChart .chartSvg {
+    display: block;
+    width: min(100%, 610px);
+}
+
+#scrapCompositionChart .chartSvg {
+    display: block;
+    width: min(100%, 650px);
+    margin: 10px auto 0;
+}
+
+.histogramMarkerLabel {
+    fill: #41546b;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.histogramLegend {
+    fill: #24384f;
+    font-size: 10.5px;
+    font-weight: 800;
+}
+
+.histogramMiddleBand {
+    fill: #fef3c7;
+    opacity: 0.74;
+    stroke: #f59e0b;
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+}
+
+.histogramQuartileLine {
+    stroke: #b45309;
+    stroke-width: 1.8;
+    stroke-dasharray: 5 4;
+    opacity: 0.9;
+}
+
+.histogramSelectedMarker {
+    cursor: pointer;
+}
+
+.panelNote {
+    color: #a8b5c7;
+    line-height: 1.5;
+}
+
+.chartPurpose {
+    margin: -4px 0 12px;
+    color: #9fb0c4;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.landscapeControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: -2px 0 12px;
+}
+
+.landscapeControls button {
+    min-height: 32px;
+    border: 1px solid #3b82f6;
+    background: #1f3b57;
+    color: #e9eef5;
+    cursor: pointer;
+    font-weight: 900;
+    padding: 0 12px;
+}
+
+.landscapeControls button.active {
+    background: #56c2ff;
+    color: #07111f;
+}
+
+.landscapeControls span {
+    flex-basis: 100%;
+    color: #9fb0c4;
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.attributeGroups {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.attributeGroups div {
+    border: 1px solid #263549;
+    background: #172230;
+    padding: 12px;
+}
+
+.attributeGroups b {
+    color: #7dd3fc;
+}
+
+.attributeGroups p,
+.questionList {
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+.workflowLine {
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr auto 1fr auto 1fr auto;
+    align-items: center;
+    gap: 9px;
+    color: #e0f2fe;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.workflowLine i {
+    height: 2px;
+    background: #3b82f6;
+}
+
+.scoreFormula {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.scoreFormula div {
+    background: #172230;
+    border: 1px solid #263549;
+    padding: 10px;
+}
+
+.scoreFormula b {
+    color: #4ade80;
+    font-size: 20px;
+}
+
+.scoreFormula span {
+    display: block;
+    color: #cbd5e1;
+    margin-top: 3px;
+    font-size: 12px;
+}
+
+.controlPanel {
+    margin-bottom: 14px;
+    padding: 14px;
+    border: 1px solid #263549;
+    background: #101823;
+}
+
+.controlRow,
+.rangeGrid,
+.axisControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px;
+}
+
+.rangeGrid {
+    margin-top: 10px;
+}
+
+.scoreWeightPanel {
+    margin-top: 14px;
+    border: 1px solid #263549;
+    background: #0b1118;
+    padding: 12px;
+}
+
+.scoreWeightHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.scoreWeightHeader strong {
+    color: #e9eef5;
+    font-size: 14px;
+}
+
+.scoreWeightGrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.scoreWeightGrid label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px;
+    color: #9fb0c4;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.scoreWeightGrid input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: #56c2ff;
+}
+
+.scoreWeightGrid span {
+    color: #56c2ff;
+    font-weight: 900;
+}
+
+.scoreWeightPanel p {
+    margin: 10px 0 0;
+    color: #9fb0c4;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.controlPanel label,
+.axisControls label {
+    display: grid;
+    gap: 4px;
+    color: #9fb0c4;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.checkLabel {
+    display: flex !important;
+    align-items: center;
+    grid-auto-flow: column;
+    gap: 8px;
+    min-height: 34px;
+}
+
+.checkLabel input {
+    min-width: 16px !important;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+}
+
+.controlPanel select,
+.controlPanel input,
+.axisControls select {
+    min-width: 128px;
+    height: 34px;
+    border: 1px solid #30435d;
+    background: #0b1118;
+    color: #e9eef5;
+    padding: 0 8px;
+}
+
+.controlPanel button {
+    height: 34px;
+    border: 1px solid #3b82f6;
+    background: #1f3b57;
+    color: #e9eef5;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.axisControls {
+    margin-bottom: 8px;
+}
+
+.saAxis path,
+.saAxis line {
+    stroke: #728198;
+}
+
+.saAxis text,
+.dashboardAxisLabel,
+.legendText,
+.legendTitle,
+.parallelLabel,
+.parallelDirection,
+.parallelNote,
+.parallelGroup,
+.compositionLabel,
+.heatLabel,
+.heatNote,
+.miniLabel,
+.miniValue,
+.profileTitle,
+.score {
+    fill: #dbe7f3;
+}
+
+.dashboardAxisLabel,
+.legendText,
+.heatLabel,
+.heatGroupLabel,
+.compositionLabel,
+.miniLabel,
+.miniValue,
+.score {
+    font-size: 12px;
+}
+
+.heatDivider {
+    stroke: #142033;
+    stroke-width: 1.4px;
+    opacity: 0.45;
+}
+
+.heatGroupLabel {
+    fill: #005a9c;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.legendTitle,
+.parallelGroup,
+.profileTitle {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.saGrid line {
+    stroke: #223044;
+}
+
+.saGrid path {
+    stroke: none;
+}
+
+.brush .selection {
+    fill: #56c2ff;
+    fill-opacity: .15;
+    stroke: #56c2ff;
+}
+
+.parallelLabel {
+    font-size: 11px;
+}
+
+.parallelDirection {
+    fill: #8fb3d1;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.parallelNote {
+    fill: #8fb3d1;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.parallelGroup {
+    fill: #7dd3fc;
+}
+
+.emptyState {
+    margin: 0;
+    color: #9fb0c4;
+    line-height: 1.5;
+}
+
+.candidateCardGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.candidateCard {
+    border: 1px solid #30435d;
+    background: #172230;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.candidateCard.selected {
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.candidateCardTop {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.rankBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #1f3b57;
+    color: #ffffff;
+    font-weight: 900;
+}
+
+.candidateCard b,
+.candidateCard small {
+    display: block;
+}
+
+.candidateCard b {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.candidateCard small {
+    color: #9fb0c4;
+    margin-top: 2px;
+}
+
+.candidateCard strong {
+    color: #4ade80;
+    font-size: 17px;
+}
+
+.miniScrapBar {
+    display: flex;
+    height: 8px;
+    margin: 8px 0;
+    overflow: hidden;
+    border: 1px solid #30435d;
+    background: #0b1118;
+}
+
+.miniScrapBar span {
+    min-width: 1px;
+}
+
+.candidateMetrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin: 0;
+}
+
+.candidateMetrics div {
+    border: 1px solid #263549;
+    padding: 5px;
+    background: #121a24;
+}
+
+.candidateMetrics dt {
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.candidateMetrics dd {
+    margin: 2px 0 0;
+    color: #e9eef5;
+    font-weight: 800;
+}
+
+.candidateCard p {
+    margin: 8px 0 0;
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.candidateSelectHint {
+    color: #93c5fd;
+    font-weight: 900;
+}
+
+.profileCardGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.profileCard {
+    border: 1.5px solid #30435d;
+    background: #172230;
+    padding: 12px;
+    min-width: 0;
+}
+
+.profileCardHeader {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.profileCardHeader b,
+.profileCardHeader small {
+    display: block;
+}
+
+.profileCardHeader b {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.profileCardHeader small {
+    color: #9fb0c4;
+    margin-top: 2px;
+    font-weight: 800;
+}
+
+.profileCardHeader strong {
+    color: #4ade80;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.profilePhysicalValues {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.profilePhysicalValues div {
+    border: 1px solid #263549;
+    background: #121a24;
+    padding: 6px;
+}
+
+.profilePhysicalValues dt {
+    color: #93c5fd;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.profilePhysicalValues dd {
+    margin: 2px 0 0;
+    color: #e9eef5;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.profileScoreBars {
+    display: grid;
+    gap: 7px;
+}
+
+.profileScoreRow {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr) 34px;
+    align-items: center;
+    gap: 7px;
+}
+
+.profileScoreRow span {
+    color: #dbe7f3;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.profileScoreTrack {
+    height: 9px;
+    border-radius: 999px;
+    background: #243244;
+    overflow: hidden;
+}
+
+.profileScoreTrack i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.profileScoreRow b {
+    color: #dbe7f3;
+    font-size: 11px;
+    text-align: right;
+}
+
+.profileCard p {
+    margin: 10px 0 0;
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.previewTable {
+    width: 100%;
+    border-collapse: collapse;
+    color: #dbe7f3;
+}
+
+.previewTable th,
+.previewTable td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #263549;
+    text-align: left;
+    font-size: 14px;
+}
+
+.previewTable th {
+    background: #172230;
+    color: #7dd3fc;
+    font-weight: 900;
+}
+
+.previewRow {
+    cursor: pointer;
+}
+
+.previewTable td:hover {
+    background: #1f3b57;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 2px #56c2ff;
+}
+
+.explanationCards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.explanationCard {
+    border: 1px solid #30435d;
+    background: #172230;
+    padding: 14px;
+}
+
+.explanationCard h3 {
+    margin: 0 0 4px;
+    color: #fff;
+}
+
+.explanationCard p,
+.explanationCard dd {
+    color: #cbd5e1;
+}
+
+.explanationCard dl {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px 10px;
+    margin: 12px 0 0;
+}
+
+.explanationCard dt {
+    color: #7dd3fc;
+    font-weight: 900;
+}
+
+.explanationCard dd {
+    margin: 0;
+}
+
+.dashboardTooltip {
+    max-width: 260px;
+    border: 1px solid #3b82f6;
+    background: #0b1118 !important;
+    color: #e9eef5 !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.35);
+}
+
+.dashboardLaunchTab {
+    background: #0b1118;
+    color: #e9eef5;
+}
+
+.dashboardLaunch {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px;
+    border: 1px solid #263549;
+    background: linear-gradient(135deg, #111b27 0%, #0d1520 100%);
+}
+
+.dashboardLaunch h1 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 34px;
+}
+
+.dashboardLaunch p {
+    max-width: 900px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+.launchActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.launchButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #56c2ff;
+    background: #1f3b57;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.launchButton.secondary {
+    border-color: #30435d;
+    background: #172230;
+}
+
+.launchCards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.launchCards div {
+    padding: 16px;
+    border: 1px solid #263549;
+    background: #121a24;
+}
+
+.launchCards b {
+    display: block;
+    margin-bottom: 6px;
+    color: #7dd3fc;
+}
+
+.launchCards span {
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+@media (max-width: 1100px) {
+    .saHero,
+    .saOverviewGrid,
+    .discoveryGrid,
+    .relationshipGrid,
+    .dataLoadingGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .saCards,
+    .saCards.compact,
+    .attributeGroups,
+    .scoreFormula,
+    .profileCardGrid,
+    .explanationCards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .profileCardGrid,
+    .candidateCardGrid,
+    .explanationCards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Light presentation mode for projector / high-resolution TV demos */
+body.lightTheme {
+    background: #e8f0f7;
+    color: #0b1220;
+}
+
+body.lightTheme .dashboardTab {
+    background: #e8f0f7;
+    color: #0b1220;
+}
+
+body.lightTheme .saHero,
+body.lightTheme .dashboardLaunch {
+    border-color: #b7c8d9;
+    background: linear-gradient(135deg, #ffffff 0%, #f3f8fc 100%);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, .12);
+}
+
+body.lightTheme .saEyebrow,
+body.lightTheme .attributeGroups b,
+body.lightTheme .launchCards b,
+body.lightTheme .dataNotes code,
+body.lightTheme .saDataLoad code {
+    color: #005a9c;
+}
+
+body.lightTheme .saHero h1,
+body.lightTheme .dashboardLaunch h1,
+body.lightTheme .saPanel h2,
+body.lightTheme .explanationCard h3 {
+    color: #07111f;
+}
+
+body.lightTheme .saNames,
+body.lightTheme .saGoal,
+body.lightTheme .panelNote,
+body.lightTheme .chartPurpose,
+body.lightTheme .attributeGroups p,
+body.lightTheme .questionList,
+body.lightTheme .dataNotes,
+body.lightTheme .explanationCard p,
+body.lightTheme .explanationCard dd,
+body.lightTheme .launchCards span,
+body.lightTheme .dashboardLaunch p {
+    color: #1f2f46;
+}
+
+body.lightTheme .saStatus,
+body.lightTheme .dashboardUpload,
+body.lightTheme .themeToggle,
+body.lightTheme .dataLoadIndicator,
+body.lightTheme .dataUploadLine,
+body.lightTheme .saPanel,
+body.lightTheme .saCard,
+body.lightTheme .candidateCard,
+body.lightTheme .candidateMetrics div,
+body.lightTheme .profileCard,
+body.lightTheme .profilePhysicalValues div,
+body.lightTheme .attributeGroups div,
+body.lightTheme .scoreFormula div,
+body.lightTheme .explanationCard,
+body.lightTheme .launchCards div,
+body.lightTheme .controlPanel {
+    border-color: #b7c8d9;
+    background: #ffffff;
+    color: #0b1220;
+}
+
+body.lightTheme .saStatus {
+    color: #005a9c;
+    font-weight: 900;
+}
+
+body.lightTheme .dataLoadIndicator.loaded {
+    border-color: #16a34a;
+    background: #dcfce7;
+}
+
+body.lightTheme .dataLoadIndicator b,
+body.lightTheme .dataLoadIndicator.loaded b {
+    color: #14532d;
+}
+
+body.lightTheme .dataLoadIndicator span {
+    color: #166534;
+}
+
+body.lightTheme .dataUploadLine {
+    color: #0f172a;
+}
+
+body.lightTheme .filePickerName {
+    color: #0f172a;
+}
+
+body.lightTheme .filePickerButton {
+    border-color: #0067b1;
+    background: #0067b1;
+    color: #ffffff;
+}
+
+body.lightTheme .saSectionNav {
+    border-color: #b7c8d9;
+    background: #ffffff;
+}
+
+body.lightTheme .saSectionButton {
+    border-color: #b7c8d9;
+    color: #1f2f46;
+    font-weight: 900;
+}
+
+body.lightTheme .saSectionButton.active,
+body.lightTheme .saSectionButton:hover {
+    background: #cfe4fb;
+    color: #07111f;
+    box-shadow: inset 0 -4px 0 #0067b8;
+}
+
+body.lightTheme .saPanel header span {
+    background: #cfe4fb;
+    color: #005a9c;
+    font-weight: 900;
+}
+
+body.lightTheme .saCard span {
+    color: #46586d;
+}
+
+body.lightTheme .saCard b,
+body.lightTheme .scoreFormula b,
+body.lightTheme .candidateCard b,
+body.lightTheme .candidateMetrics dd,
+body.lightTheme .profileCardHeader b,
+body.lightTheme .profilePhysicalValues dd,
+body.lightTheme .profileScoreRow b {
+    color: #07111f;
+}
+
+body.lightTheme .saCard small,
+body.lightTheme .scoreFormula span,
+body.lightTheme .saDataLoad p,
+body.lightTheme .candidateCard small,
+body.lightTheme .candidateCard p,
+body.lightTheme .profileCardHeader small,
+body.lightTheme .profileCard p,
+body.lightTheme .emptyState {
+    color: #4a5f78;
+}
+
+body.lightTheme .rankBadge {
+    background: #005a9c;
+}
+
+body.lightTheme .candidateCard strong {
+    color: #047857;
+}
+
+body.lightTheme .profileCardHeader strong {
+    color: #047857;
+}
+
+body.lightTheme .miniScrapBar,
+body.lightTheme .profileScoreTrack {
+    border-color: #b7c8d9;
+    background: #e7eef6;
+}
+
+body.lightTheme .candidateMetrics dt,
+body.lightTheme .profilePhysicalValues dt {
+    color: #005a9c;
+}
+
+body.lightTheme .candidateSelectHint {
+    color: #005a9c;
+    font-weight: 900;
+}
+
+body.lightTheme .profileScoreRow span {
+    color: #1f2f46;
+}
+
+body.lightTheme .explanationCard dt {
+    color: #005a9c;
+    font-weight: 900;
+}
+
+body.lightTheme .explanationCard p,
+body.lightTheme .explanationCard dd {
+    color: #10233d;
+}
+
+body.lightTheme .controlPanel select,
+body.lightTheme .controlPanel input,
+body.lightTheme .axisControls select {
+    border-color: #9fb4ca;
+    background: #ffffff;
+    color: #0b1220;
+}
+
+body.lightTheme .controlPanel label,
+body.lightTheme .axisControls label {
+    color: #263a54;
+}
+
+body.lightTheme .scoreWeightPanel {
+    border-color: #b7c8d9;
+    background: #f7fbff;
+}
+
+body.lightTheme .scoreWeightHeader strong {
+    color: #142033;
+}
+
+body.lightTheme .scoreWeightGrid label,
+body.lightTheme .scoreWeightPanel p {
+    color: #263a54;
+}
+
+body.lightTheme .scoreWeightGrid span {
+    color: #005a9c;
+}
+
+body.lightTheme .controlPanel button,
+body.lightTheme .landscapeControls button,
+body.lightTheme .launchButton {
+    border-color: #0067b8;
+    background: #005a9c;
+    color: #ffffff;
+}
+
+body.lightTheme .landscapeControls button.active {
+    background: #cfe4fb;
+    color: #07111f;
+    box-shadow: inset 0 -3px 0 #0067b8;
+}
+
+body.lightTheme .landscapeControls span {
+    color: #263a54;
+}
+
+body.lightTheme .launchButton.secondary {
+    border-color: #b7c8d9;
+    background: #e7eef6;
+    color: #0b1220;
+}
+
+body.lightTheme .saAxis path,
+body.lightTheme .saAxis line {
+    stroke: #50657d;
+}
+
+body.lightTheme .saAxis text,
+body.lightTheme .dashboardAxisLabel,
+body.lightTheme .legendText,
+body.lightTheme .legendTitle,
+body.lightTheme .parallelLabel,
+body.lightTheme .parallelDirection,
+body.lightTheme .parallelNote,
+body.lightTheme .parallelGroup,
+body.lightTheme .compositionLabel,
+body.lightTheme .heatLabel,
+body.lightTheme .heatNote,
+body.lightTheme .heatGroupLabel,
+body.lightTheme .miniLabel,
+body.lightTheme .miniValue,
+body.lightTheme .profileTitle,
+body.lightTheme .score {
+    fill: #142033;
+}
+
+body.lightTheme .parallelGroup {
+    fill: #005a9c;
+}
+
+body.lightTheme .parallelDirection,
+body.lightTheme .parallelNote {
+    fill: #41546b;
+}
+
+body.lightTheme .saGrid line {
+    stroke: #cddbe8;
+}
+
+body.lightTheme .workflowLine {
+    color: #142033;
+}
+
+body.lightTheme .workflowLine i {
+    background: #0067b8;
+}
+
+body.lightTheme .compositionLabel {
+    fill: #ffffff;
+    stroke: rgba(0, 0, 0, .4);
+}
+
+body.lightTheme .previewTable {
+    color: #0b1220;
+}
+
+body.lightTheme .previewTable th {
+    background: #dbe8f5;
+    color: #005a9c;
+}
+
+body.lightTheme .previewTable th,
+body.lightTheme .previewTable td {
+    border-color: #cddbe8;
+}
+
+body.lightTheme .previewTable td:hover {
+    background: #cfe4fb;
+    color: #07111f;
+    box-shadow: inset 0 0 0 2px #0067b8;
+}
+
+body.lightTheme .dashboardTooltip {
+    border-color: #0067b8;
+    background: #ffffff !important;
+    color: #0b1220 !important;
+    box-shadow: 0 12px 30px rgba(30, 41, 59, .22);
+}
+
+body.lightTheme .chartSvg {
+    background: #ffffff;
+}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCRAP-ALCHEMIST Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="style.css?v=20260713-relationship-reset">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="dashboard.js?v=20260713-relationship-reset"></script>
+</head>
+<body class="dashboardBody">
+<main id="Dashboard" class="dashboardTab standaloneDashboard">
+    <section class="saHero">
+        <div>
+            <p class="saEyebrow">SCRAP-ALCHEMIST · GROUP G19</p>
+            <h1>Interactive Visual Analytics Dashboard for Recycled Aluminium Alloy Discovery</h1>
+            <p class="saNames">Mohamed Abdikafi Abdullahi · Grant Dagogo Jack</p>
+            <p class="saGoal">
+                Support the identification and comparison of promising recycled aluminium alloy candidates by combining
+                an overview of the design space with coordinated trade-off analysis, filtering, and details on demand.
+                A promising candidate balances high yield strength, low density, low hot-crack susceptibility (CSC),
+                and good electrical and thermal conductivity.
+            </p>
+        </div>
+        <div class="saDataLoad">
+            <div id="dashboardStatus" class="saStatus">Loading alloy dashboard data...</div>
+            <label class="themeToggle">
+                <span>Light presentation mode</span>
+                <input id="themeToggle" type="checkbox">
+            </label>
+            <p>Use the Data Loading section to inspect the preprocessed representative sample or replace it with a compatible dashboard CSV.</p>
+        </div>
+    </section>
+
+    <nav class="saSectionNav" aria-label="Dashboard sections">
+        <button class="saSectionButton active" data-target="sectionDataLoading">Data Loading</button>
+        <button class="saSectionButton" data-target="sectionOverview">Overview</button>
+        <button class="saSectionButton" data-target="sectionDiscovery">Candidate Discovery</button>
+        <button class="saSectionButton" data-target="sectionRelationships">Relationship Analysis</button>
+    </nav>
+
+    <section id="sectionDataLoading" class="saSection active">
+        <div class="dataLoadingGrid">
+            <article class="saPanel wide">
+                <header>
+                    <span>0</span>
+                    <h2>Load Dashboard Data</h2>
+                </header>
+                <p class="panelNote">
+                    The dashboard loads the prepared <code>data.csv</code> automatically. This is a representative
+                    preprocessed sample from the full 324,632-row simulation dataset, prepared for responsive browser
+                    interaction. You can also upload another compatible SCRAP-ALCHEMIST CSV with the same derived columns.
+                </p>
+                <div class="dataUploadLine">
+                    <span>Select your data here:</span>
+                    <label class="filePickerButton" for="dashboardDataUpload">Choose CSV</label>
+                    <input id="dashboardDataUpload" type="file" accept=".csv,text/csv">
+                    <span id="dashboardUploadName" class="filePickerName">data.csv</span>
+                </div>
+                <div id="dataLoadIndicator" class="dataLoadIndicator loading">
+                    <b>Dataset status</b>
+                    <span>Waiting for dashboard data...</span>
+                </div>
+                <div id="loadStatusCards" class="saCards compact"></div>
+            </article>
+
+            <article class="saPanel">
+                <header>
+                    <span>i</span>
+                    <h2>Preprocessing Notes</h2>
+                </header>
+                <ul class="dataNotes">
+                    <li>Raw source: 213 MB tab-separated alloy simulation file.</li>
+                    <li>Dashboard dataset: 9,018 representative candidates sampled from the full raw simulation data.</li>
+                    <li>The original 213 MB raw TSV remains unchanged and is treated as the source of truth.</li>
+                    <li>Raw cleaned data has 70 usable columns; the dashboard CSV exports 63 columns after removing unused/all-missing fields and adding derived analysis fields.</li>
+                    <li>Fully missing columns removed: <code>Vf_MG2ZN3</code>, <code>T_MG2ZN3</code>, <code>T_AL3X</code>.</li>
+                    <li>Derived values include blend family, feasibility, normalized metrics, composite score, exploratory k-means cluster, and t-SNE landscape coordinates.</li>
+                    <li>t-SNE projection uses 49 standardized numeric source features with perplexity 40 and PCA initialization.</li>
+                    <li>k-means clustering uses the same 49 standardized numeric source features; clusters are exploratory similarity groups, not ground-truth material classes.</li>
+                </ul>
+            </article>
+        </div>
+
+        <article class="saPanel">
+            <header>
+                <span>p</span>
+                <h2>Example Loaded Candidates</h2>
+            </header>
+            <div id="dataPreview"></div>
+        </article>
+    </section>
+
+    <section id="sectionOverview" class="saSection">
+        <div id="overviewCards" class="saCards"></div>
+
+        <div class="saOverviewGrid">
+            <article class="saPanel">
+                <header>
+                    <span>1</span>
+                    <h2>Data and Analytical Context</h2>
+                </header>
+                <div class="attributeGroups">
+                    <div><b>Scrap Ratios</b><p>KS1295, 6082, 2024, bat-box, 3003, 4032 [%]</p></div>
+                    <div><b>Chemistry</b><p>Al, Si, Cu, Ni, Mg, Mn, Fe, Cr, Ti, Zr, V, Zn</p></div>
+                    <div><b>Phases</b><p>FCC_A1, DIAMOND_A4, AL15SI2M4, AL3X, AL6MN, etc.</p></div>
+                    <div><b>Solidification</b><p>Eutectic fraction and T, liquidus, solidus, delta_T variants</p></div>
+                    <div><b>Performance</b><p>CSC, YS, hardness, density, electrical and thermal conductivity</p></div>
+                </div>
+            </article>
+
+            <article class="saPanel">
+                <header>
+                    <span>2</span>
+                    <h2>User Questions</h2>
+                </header>
+                <ol class="questionList">
+                    <li>Which scrap mixtures lead to promising alloy candidates?</li>
+                    <li>What trade-offs exist between strength, density, conductivity, and CSC?</li>
+                    <li>Which candidates satisfy several constraints simultaneously?</li>
+                    <li>How do scrap ratios and chemistry relate to final properties?</li>
+                    <li>Are selected candidates feasible and trustworthy after preprocessing?</li>
+                </ol>
+            </article>
+
+            <article class="saPanel">
+                <header>
+                    <span>3</span>
+                    <h2>Visual Analytics Design</h2>
+                </header>
+                <div class="workflowLine">
+                    <b>Overview</b><i></i><b>Brush / filter</b><i></i><b>Linked comparison</b><i></i><b>Inspect candidates</b><i></i><b>Refine</b>
+                </div>
+                <p class="panelNote">
+                    The dashboard uses coordinated multiple views: selections and filters in one visualization update
+                    the others, following overview first, zoom/filter, details on demand.
+                </p>
+            </article>
+
+            <article class="saPanel">
+                <header>
+                    <span>4</span>
+                    <h2>Derived Values and Candidate Logic</h2>
+                </header>
+                <div class="scoreFormula">
+                    <div><b>0.30</b><span>Strength</span></div>
+                    <div><b>0.20</b><span>Low density</span></div>
+                    <div><b>0.20</b><span>Low CSC</span></div>
+                    <div><b>0.15</b><span>Electrical conductivity</span></div>
+                    <div><b>0.15</b><span>Thermal conductivity</span></div>
+                </div>
+                <p class="panelNote">
+                    The composite score is an exploratory ranking aid, not an absolute material-quality truth.
+                    The global landscape uses nonlinear t-SNE coordinates derived from 49 standardized numeric source features.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section id="sectionDiscovery" class="saSection">
+        <div class="controlPanel">
+            <div class="controlRow">
+                <label>Blend family <select id="familyFilter"></select></label>
+                <label>Cluster <select id="clusterFilter"></select></label>
+                <label>Color by <select id="colorBy"></select></label>
+                <label>Size by <select id="sizeBy"></select></label>
+                <button id="resetFilters" type="button">Reset Filters</button>
+                <button id="clearSelection" type="button">Clear Selection</button>
+            </div>
+            <div class="rangeGrid">
+                <label>YS min <input id="ysMin" type="number" step="1"></label>
+                <label>YS max <input id="ysMax" type="number" step="1"></label>
+                <label>Density min <input id="densityMin" type="number" step="0.001"></label>
+                <label>Density max <input id="densityMax" type="number" step="0.001"></label>
+                <label>CSC min <input id="cscMin" type="number" step="0.001"></label>
+                <label>CSC max <input id="cscMax" type="number" step="0.001"></label>
+            </div>
+            <div class="scoreWeightPanel">
+                <div class="scoreWeightHeader">
+                    <strong>Adjusted composite score weights</strong>
+                    <button id="resetScoreWeights" type="button">Reset Weights</button>
+                </div>
+                <div class="scoreWeightGrid">
+                    <label>Strength <input id="weightStrength" class="scoreWeightInput" type="range" min="0" max="60" step="5" value="30"><span id="weightStrengthValue">30%</span></label>
+                    <label>Low density <input id="weightDensity" class="scoreWeightInput" type="range" min="0" max="60" step="5" value="20"><span id="weightDensityValue">20%</span></label>
+                    <label>Low CSC <input id="weightCsc" class="scoreWeightInput" type="range" min="0" max="60" step="5" value="20"><span id="weightCscValue">20%</span></label>
+                    <label>Electrical <input id="weightElectrical" class="scoreWeightInput" type="range" min="0" max="60" step="5" value="15"><span id="weightElectricalValue">15%</span></label>
+                    <label>Thermal <input id="weightThermal" class="scoreWeightInput" type="range" min="0" max="60" step="5" value="15"><span id="weightThermalValue">15%</span></label>
+                </div>
+                <p>Weights are normalized automatically; changing them updates ranking, color options, tooltips, and selected profiles.</p>
+            </div>
+        </div>
+
+        <div id="discoverySummary" class="saCards compact"></div>
+
+        <div class="discoveryGrid">
+            <article class="saPanel wide">
+                <header><span>1</span><h2>Global Material Landscape (t-SNE Projection)</h2></header>
+                <p class="chartPurpose">Overview first: t-SNE reveals nonlinear neighbourhood structure from 49 standardized alloy attributes; axes are abstract.</p>
+                <div class="landscapeControls" aria-label="Global material landscape controls">
+                    <button id="landscapeZoomMode" type="button" class="active">Zoom / Pan</button>
+                    <button id="landscapeBrushMode" type="button">Brush + Zoom</button>
+                    <button id="landscapeResetView" type="button">Reset View</button>
+                    <span>Drag to pan; use Ctrl/⌘ + scroll to zoom, or brush an area to zoom into that selected subset.</span>
+                </div>
+                <div id="landscapeChart"></div>
+            </article>
+            <article class="saPanel">
+                <header><span>2</span><h2>Trade-Off / Pareto View</h2></header>
+                <p class="chartPurpose">Decision support: point color = adjusted score, point size = electrical conductivity, orange outline = Pareto-efficient candidate.</p>
+                <div class="axisControls">
+                    <label>x <select id="tradeoffX"></select></label>
+                    <label>y <select id="tradeoffY"></select></label>
+                </div>
+                <div class="landscapeControls compactControls" aria-label="Trade-off interaction controls">
+                    <button id="tradeoffSelectMode" type="button" class="active">Click Select</button>
+                    <button id="tradeoffBrushMode" type="button">Brush Region</button>
+                    <span>Brush a trade-off region to filter the linked candidate views.</span>
+                </div>
+                <div id="tradeoffChart"></div>
+            </article>
+            <article class="saPanel">
+                <header><span>3</span><h2>Selected Scrap Composition</h2></header>
+                <p class="chartPurpose">Input explanation: each scrap source has a fixed color, reused by the matching dominant blend family.</p>
+                <div id="scrapCompositionChart"></div>
+            </article>
+            <article class="saPanel">
+                <header><span>4</span><h2>Candidate Profile</h2></header>
+                <p class="chartPurpose">Details on demand: bar color follows the selected candidate's dominant scrap family.</p>
+                <div id="profileChart"></div>
+            </article>
+            <article class="saPanel">
+                <header><span>5</span><h2>Top Candidate Cards</h2></header>
+                <p class="chartPurpose">Shortlist: rank promising alloys, then inspect their trade-offs and scrap recipes.</p>
+                <div id="rankingChart"></div>
+            </article>
+        </div>
+    </section>
+
+    <section id="sectionRelationships" class="saSection">
+        <div class="landscapeControls relationshipControls" aria-label="Relationship analysis controls">
+            <button id="resetRelationships" type="button">Reset Relationship View</button>
+            <span>Restore the relationship charts to their default metric and clear brush-based filtering.</span>
+        </div>
+        <div class="relationshipGrid">
+            <article class="saPanel full">
+                <header><span>5</span><h2>Parallel Coordinates: Scrap → Chemistry → Properties</h2></header>
+                <p class="chartPurpose">Relate: line color = dominant scrap family; hover a line for details or click it to select that candidate.</p>
+                <div id="parallelChart"></div>
+            </article>
+            <article class="saPanel">
+                <header><span>6</span><h2>Input → Performance Heatmap</h2></header>
+                <p class="chartPurpose">Explain: rows are scrap and chemistry inputs; columns are final properties. Click a cell to inspect that relationship in the trade-off view.</p>
+                <div id="heatmapChart"></div>
+            </article>
+            <article class="saPanel">
+                <header><span>7</span><h2>Distribution Analysis</h2></header>
+                <p class="chartPurpose">Context: histogram shows the visible population; reference lines and markers show how selected candidates compare.</p>
+                <div class="axisControls">
+                    <label>metric <select id="histMetric"></select></label>
+                </div>
+                <div id="histogramChart"></div>
+            </article>
+            <article class="saPanel full">
+                <header><span>8</span><h2>Selected Candidate Explanation Cards</h2></header>
+                <p class="chartPurpose">Details on demand: summarize the scrap recipe, key properties, and interpretation for pinned candidates.</p>
+                <div id="explanationCards" class="explanationCards"></div>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>
