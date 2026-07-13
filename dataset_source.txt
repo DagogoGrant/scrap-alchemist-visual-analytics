@@ -1,0 +1,24 @@
+Dataset source for G19 Part 2 dashboard
+
+The full raw dataset is not included in this submission ZIP because it is a large
+213 MB tab-separated text file. The dashboard instead includes the smaller
+preprocessed browser dataset:
+
+Included dashboard file:
+data.csv
+
+Raw dataset used:
+Dataset_VisContest_Rapid_Alloy_development_v3.txt
+
+Source:
+Dataset - SciVisContest - Materials Discovery Challenge - version 2025
+Zenodo record: https://zenodo.org/records/15189444
+DOI: https://doi.org/10.5281/zenodo.15189444
+
+Local copy kept outside the submission folder:
+/Users/grantjackdagogo/Desktop/G19_Part1_BasicVisualization/Task 2/data/Dataset_VisContest_Rapid_Alloy_development_v3.txt
+
+Dashboard preprocessing summary:
+- The original raw TSV has 324,632 alloy candidates.
+- The dashboard CSV contains 9,018 representative candidates for responsive browser interaction.
+- The raw dataset remains unchanged and is treated as the source of truth.
